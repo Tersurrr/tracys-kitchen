@@ -1,77 +1,91 @@
-'use client';
-
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import Link from 'next/link';
+import { ArrowRight, Check, ChefHat } from 'lucide-react';
+import { WHATSAPP_GENERAL } from '@/lib/site';
 
-const FALLBACK_HERO_IMAGE =
-  'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2000&auto=format&fit=crop';
+export type HeroImage = { src: string; alt: string };
 
-type HeroProps = {
-  backgroundImage?: string | null;
-  backgroundAlt?: string | null;
-};
+const HIGHLIGHTS = ['Half & full party pans', 'Pickup or delivery', 'Special requests welcome'];
 
-export default function Hero({ backgroundImage, backgroundAlt }: HeroProps) {
-  const reduceMotion = useReducedMotion();
-  const heroImage = backgroundImage || FALLBACK_HERO_IMAGE;
+function WhatsAppIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 6.67 2.77 9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43M20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.79.58.7 5.67.7 11.92c0 2 .52 3.95 1.52 5.67L.6 23.42l5.97-1.57a11.3 11.3 0 0 0 5.47 1.4h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02" />
+    </svg>
+  );
+}
+
+export { WhatsAppIcon };
+
+export default function Hero({ images }: { images: HeroImage[] }) {
+  const [main, second, third] = images;
 
   return (
-    <section className="dark-surface relative overflow-hidden">
-      <div className="absolute inset-0">
-        <Image
-          src={heroImage}
-          alt={
-            backgroundAlt
-              ? `${backgroundAlt}, prepared by Tracy's Kitchen`
-              : "Freshly prepared homemade meal from Tracy's Kitchen"
-          }
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[62%_center] sm:object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/35 via-charcoal/55 to-charcoal/90" />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/10" />
-      </div>
+    <section className="relative overflow-hidden bg-cream">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24 lg:pt-16">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-leaf-light px-3.5 py-1.5 text-sm font-semibold text-leaf-dark">
+            <span className="h-1.5 w-1.5 rounded-full bg-leaf" aria-hidden="true" />
+            Cameroonian home cooking · Laurel, MD
+          </p>
 
-      <div className="relative mx-auto flex min-h-[clamp(32rem,72svh,48rem)] max-w-7xl flex-col justify-center px-6 py-16 sm:py-20 md:py-24">
-        <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="section-eyebrow mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem] leading-5 tracking-[0.18em] min-[390px]:text-[0.8rem] sm:flex-nowrap sm:text-sm sm:tracking-[0.25em]"
-        >
-          <span className="flex items-center gap-2 whitespace-nowrap">
-            Homemade <span aria-hidden="true">&middot;</span>
-          </span>
-          <span className="flex items-center gap-2 whitespace-nowrap">
-            Pre-Order Only <span aria-hidden="true">&middot;</span>
-          </span>
-          <span className="whitespace-nowrap">Laurel, MD</span>
-        </motion.p>
+          <h1 className="mt-5 font-display text-[clamp(2.6rem,9vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-ink">
+            Cooked fresh, the way it&apos;s made back home.
+          </h1>
 
-        <motion.h1
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: reduceMotion ? 0 : 0.08 }}
-          className="max-w-4xl font-display text-[clamp(2.55rem,11vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.025em] sm:leading-[1.02]"
-        >
-          <span className="block">Fresh Homemade</span>
-          <span className="block">
-            Meals &amp; <span className="gold-text">Snacks</span>,
-          </span>
-          <span className="block">Made Just for You</span>
-        </motion.h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl sm:leading-relaxed">
+            Ndolé, eru, jollof, pepper soup, puff puff and more, prepared to order in Tracy&apos;s
+            kitchen for your table, your family and your next party.
+          </p>
 
-        <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: reduceMotion ? 0 : 0.16 }}
-          className="mt-7 max-w-2xl text-[0.98rem] leading-7 text-white/85 sm:text-lg sm:leading-8"
-        >
-          We prepare fresh meals and snacks exclusively by pre-order. Choose pickup or delivery,
-          place your order in minutes, and let us take care of the rest.
-        </motion.p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/menu" className="btn-primary text-base">
+              Browse the menu <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a href={WHATSAPP_GENERAL} target="_blank" rel="noopener noreferrer" className="btn-outline text-base">
+              <WhatsAppIcon className="h-[1.125rem] w-[1.125rem] text-leaf" /> Order on WhatsApp
+            </a>
+          </div>
+
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] font-medium text-ink-soft">
+            {HIGHLIGHTS.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-leaf" strokeWidth={3} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {main && (
+          <div className="relative">
+            <div className="grid grid-cols-[1.35fr_1fr] gap-3 sm:gap-4">
+              <div className="relative row-span-2 aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-cream-deep shadow-lift">
+                <Image src={main.src} alt={main.alt} fill priority sizes="(min-width: 1024px) 28vw, 55vw" className="object-cover" />
+              </div>
+              {second && (
+                <div className="relative overflow-hidden rounded-[1.5rem] bg-cream-deep shadow-card">
+                  <Image src={second.src} alt={second.alt} fill priority sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+                </div>
+              )}
+              {third && (
+                <div className="relative overflow-hidden rounded-[1.5rem] bg-cream-deep shadow-card">
+                  <Image src={third.src} alt={third.alt} fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+                </div>
+              )}
+            </div>
+
+            <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lift sm:left-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-plantain-light text-ink">
+                <ChefHat className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="text-sm leading-tight">
+                <span className="block font-semibold text-ink">Cooked to order</span>
+                <span className="text-ink-muted">Nothing sits waiting</span>
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

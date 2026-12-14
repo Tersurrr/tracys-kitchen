@@ -8,7 +8,7 @@ import { MenuGridSkeleton } from '@/components/Skeletons';
 export const metadata: Metadata = {
   title: 'Menu',
   description:
-    "Browse Tracy's Kitchen's full menu of homemade rice dishes, soups, snacks, drinks, and desserts. Order by pickup or delivery.",
+    "The full Tracy's Kitchen menu: Cameroonian soups, stews, rice dishes, small chops, snacks and party pans. Pre-order for pickup or delivery in Laurel, MD.",
   alternates: { canonical: '/menu' },
 };
 
@@ -23,19 +23,19 @@ async function MenuContent() {
 
 export default function MenuPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-      <div className="mb-8 text-center sm:mb-10">
-        <p className="section-eyebrow mb-3">Our Menu</p>
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl md:text-6xl">
-          Fresh, Made-to-Order Favorites
+    <div className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+      <div className="mb-8 max-w-2xl sm:mb-10">
+        <p className="section-eyebrow">The menu</p>
+        <h1 className="mt-2 font-display text-[2.5rem] font-extrabold leading-[1] tracking-[-0.04em] text-ink sm:text-6xl">
+          What&apos;s cooking
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-          Every dish is prepared after you order. Search, filter by category,
-          and add your favorites to your preorder.
+        <p className="mt-4 text-lg leading-relaxed text-ink-muted">
+          Everything is made fresh after you order. Add dishes to your order, then send it to us on
+          WhatsApp to confirm.
         </p>
       </div>
 
-      <Suspense fallback={<MenuGridSkeleton count={9} />}>
+      <Suspense fallback={<MenuGridSkeleton count={8} />}>
         <MenuContent />
       </Suspense>
     </div>

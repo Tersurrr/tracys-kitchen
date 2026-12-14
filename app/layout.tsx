@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
-import { Fraunces, Inter } from 'next/font/google';
+import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 
-const fraunces = Fraunces({
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
-  weight: ['400', '500', '600', '700'],
+  weight: ['500', '600', '700', '800'],
+  display: 'swap',
 });
 
-const inter = Inter({
+const body = DM_Sans({
   subsets: ['latin'],
   variable: '--font-body',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 });
 
 const siteUrl = 'https://cookwithtracy.com';
@@ -27,13 +29,16 @@ export const metadata: Metadata = {
     template: "%s | Tracy's Kitchen",
   },
   description:
-    "Fresh homemade meals and snacks from Tracy's Kitchen in Laurel, Maryland. Browse our menu and pre-order for pickup or delivery.",
+    "Cameroonian home cooking in Laurel, Maryland: ndolé, eru, jollof, pepper soup, puff puff and party pans, cooked fresh to order for pickup or delivery.",
   keywords: [
     "Tracy's Kitchen",
     'Laurel MD food',
     'homemade meals Laurel Maryland',
     'jollof rice preorder',
     'African food delivery Maryland',
+    'Cameroonian food Maryland',
+    'ndole eru puff puff Laurel MD',
+    'African catering party pans Maryland',
   ],
   openGraph: {
     title: "Tracy's Kitchen | Homemade Meals & Pre-Order in Laurel, MD",
@@ -84,7 +89,7 @@ export default function RootLayout({
       postalCode: '20724',
       addressCountry: 'US',
     },
-    servesCuisine: ['African'],
+    servesCuisine: ['Cameroonian', 'African'],
     hasMenu: `${siteUrl}/menu`,
     sameAs: [
       'https://www.facebook.com/jae.cutes.7',
@@ -103,19 +108,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable}`}
+      className={`${display.variable} ${body.variable}`}
       data-theme="light"
-      suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('tracys-kitchen-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}",
-          }}
-        />
-      </head>
-      <body className="font-body bg-charcoal text-white antialiased">
+      <body className="bg-cream font-body text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -127,6 +123,7 @@ export default function RootLayout({
           position="top-center"
           toastOptions={{
             style: {
+              borderRadius: '999px',
               background: 'var(--toast-bg)',
               color: 'var(--toast-text)',
               border: '1px solid var(--toast-border)',

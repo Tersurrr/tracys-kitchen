@@ -5,6 +5,23 @@ export function formatCurrency(amount: number): string {
   }).format(amount);
 }
 
+/** Whole-dollar prices show without cents ($40), others keep them ($2.50). */
+export function formatPrice(amount: number): string {
+  const value = Number(amount);
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+/** Tidies names typed in the admin: trims, drops a trailing period, capitalizes the first letter. */
+export function displayName(name: string | null | undefined): string {
+  const cleaned = (name ?? '').trim().replace(/\.+$/, '');
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
 export function formatDate(dateStr: string): string {
   return new Intl.DateTimeFormat('en-US', {
     dateStyle: 'medium',
